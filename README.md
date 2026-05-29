@@ -2,26 +2,29 @@
 
 ## Projektziel
 
-Aufbau eines Raspberry Pi 500 Homelabs als Lern- und Entwicklungsumgebung für Linux, Docker, Netzwerke und das spätere Deployment eigener Softwareprojekte.
+Aufbau eines Raspberry Pi 500 Homelabs als Lern- und Entwicklungsumgebung für Linux, Docker, Netzwerke, Monitoring und das spätere Deployment eigener Softwareprojekte.
 
-Das Homelab dient als praktische Plattform, um Anwendungen aus der Umschulung zum Fachinformatiker für Anwendungsentwicklung bereitzustellen, zu testen und zu dokumentieren.
+Das Homelab dient als praktische Plattform, um Anwendungen aus der Umschulung zum Fachinformatiker für Anwendungsentwicklung bereitzustellen, zu testen, zu überwachen und zu dokumentieren.
 
 ## Hardware
 
 * Raspberry Pi 500
 * 8 GB RAM
 * 128 GB microSD-Karte
-* WLAN-Verbindung
+* Netzwerkverbindung über LAN/WLAN
 * 4K-Monitor für die Ersteinrichtung
 
 ## Software
 
 * Raspberry Pi OS Lite 64-bit
 * SSH
-* Docker (geplant)
-* Portainer (geplant)
+* Docker
+* Portainer
+* Uptime Kuma
 
 ## Projektfortschritt
+
+### Phase 1: Basis-Homelab
 
 * [x] Raspberry Pi OS Lite installiert
 * [x] SSH vorbereitet
@@ -34,6 +37,11 @@ Das Homelab dient als praktische Plattform, um Anwendungen aus der Umschulung zu
 * [x] Ersten Container starten
 * [x] Portainer einrichten
 
+### Phase 2: Monitoring
+
+* [x] Uptime Kuma einrichten
+* [x] Portainer-Monitor einrichten
+* [x] Raspberry-Pi-Ping-Monitor einrichten
 
 ## Verzeichnisstruktur
 
@@ -44,7 +52,7 @@ pi500-homelab/
 │   ├── 01-installation.md
 │   ├── 02-docker.md
 │   ├── 03-portainer.md
-│   └── 04-deployment.md
+│   └── 04-uptime-kuma.md
 └── screenshots/
 ```
 
@@ -53,7 +61,7 @@ pi500-homelab/
 * Installation und Ersteinrichtung: `docs/01-installation.md`
 * Docker-Einrichtung: `docs/02-docker.md`
 * Portainer-Einrichtung: `docs/03-portainer.md`
-* Deployment eigener Anwendungen: `docs/04-deployment.md`
+* Monitoring mit Uptime Kuma: `docs/04-uptime-kuma.md`
 
 ## Versionsverwaltung
 
@@ -67,16 +75,26 @@ Commit-Nachricht:
 Dokumentiere Ersteinrichtung des Pi500 Homelabs mit Docker und Portainer
 ```
 
-Der aktuelle Arbeitsstand wurde mit folgendem Befehl geprüft:
+Der Arbeitsstand wurde mit folgendem Befehl geprüft:
 
 ```bash
 git status
 ```
 
-Die Ausgabe
+Eine saubere Ausgabe wie
 
 ```text
 nothing to commit, working tree clean
 ```
 
-bestätigt, dass alle aktuellen Änderungen lokal in Git gespeichert wurden.
+zeigt an, dass alle aktuellen Änderungen lokal in Git gespeichert wurden.
+
+## Nächste Schritte
+
+* GitHub-Repository vorbereiten
+* Screenshots sinnvoll in die Dokumentation einbinden
+* Datenbank-Container planen
+* Später: eigene Java-Anwendung deployen
+
+```
+```
