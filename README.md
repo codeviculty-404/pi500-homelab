@@ -54,3 +54,29 @@ pi500-homelab/
 * Docker-Einrichtung: `docs/02-docker.md`
 * Portainer-Einrichtung: `docs/03-portainer.md`
 * Deployment eigener Anwendungen: `docs/04-deployment.md`
+
+## Versionsverwaltung
+
+Das Projekt wird lokal mit Git versioniert.
+
+Der erste Commit dokumentiert die abgeschlossene Ersteinrichtung des Raspberry Pi 500 Homelabs inklusive Raspberry Pi OS Lite, SSH, Headless-Betrieb, Docker, erstem Testcontainer und Portainer.
+
+Commit-Nachricht:
+
+```text
+Dokumentiere Ersteinrichtung des Pi500 Homelabs mit Docker und Portainer
+```
+
+Der aktuelle Arbeitsstand wurde mit folgendem Befehl geprüft:
+
+```bash
+git status
+```
+
+Die Ausgabe
+
+```text
+nothing to commit, working tree clean
+```
+
+bestätigt, dass alle aktuellen Änderungen lokal in Git gespeichert wurden.
