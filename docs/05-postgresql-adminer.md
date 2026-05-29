@@ -82,7 +82,7 @@ docker run -d \
 Adminer wurde im Browser geöffnet über:
 
 ```text
-http://192.168.178.101:8080
+http://192.168.x.x:8080
 ```
 
 Die Anmeldung erfolgte mit folgenden Werten:
@@ -133,6 +133,12 @@ Damit wurde bestätigt:
 
 ---
 
+## Screenshot
+
+Der folgende Screenshot zeigt den erfolgreichen Zugriff auf PostgreSQL über Adminer sowie die ausgeführte Testabfrage.
+
+![PostgreSQL und Adminer Funktionstest](../screenshots/05-postgresql-adminer.png)
+
 ## Monitoring mit Uptime Kuma
 
 Adminer und PostgreSQL wurden zusätzlich in Uptime Kuma aufgenommen.
@@ -143,7 +149,7 @@ Adminer wird über die Weboberfläche geprüft.
 
 ```text
 Typ: HTTP(s)
-URL: http://192.168.178.101:8080
+URL: http://192.168.x.x:8080
 ```
 
 Dieser Monitor prüft, ob die Adminer-Weboberfläche im Heimnetz erreichbar ist.
@@ -171,6 +177,12 @@ Adminer und PostgreSQL werden in Uptime Kuma als erreichbar angezeigt.
 Damit werden neben dem Raspberry Pi 500 und Portainer nun auch die Datenbankverwaltung und der Datenbankdienst überwacht.
 
 ---
+
+## Screenshot
+
+Der folgende Screenshot zeigt die erfolgreiche Einbindung von PostgreSQL und Adminer in Uptime Kuma.
+
+![Monitoring von PostgreSQL und Adminer in Uptime Kuma](../screenshots/05-uptime-kuma-dashboard-postgresql-adminer.png)
 
 ## Probleme und Lösungen
 
@@ -210,7 +222,7 @@ Beim Einrichten mehrerer Dienste stellte sich die Frage, ob Portainer, Uptime Ku
 Die Dienste laufen lokal im Heimnetz über private IP-Adressen wie:
 
 ```text
-192.168.178.101
+192.168.x.x
 ```
 
 Zusätzlich wurde in der FRITZ!Box geprüft, ob Portfreigaben eingerichtet sind.

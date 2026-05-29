@@ -36,7 +36,7 @@ docker run -d \
 Uptime Kuma wurde im Browser geöffnet über:
 
 ```text
-http://192.168.178.101:3001
+http://192.168.x.x:3001
 ```
 
 Anschließend wurde ein Admin-Benutzer eingerichtet.
@@ -52,7 +52,7 @@ Portainer wird per HTTP(s)-Monitor überwacht:
 ```text
 Name: Portainer
 Typ: HTTP(s)
-URL: https://192.168.178.101:9443
+URL: https://192.168.x.x:9443
 ```
 
 Da Portainer im Heimnetz mit einem selbstsignierten Zertifikat läuft, wurde die Option zum Ignorieren von TLS-/SSL-Fehlern aktiviert.
@@ -64,7 +64,7 @@ Der Raspberry Pi 500 wird per Ping-Monitor überwacht:
 ```text
 Name: Raspberry Pi 500
 Typ: Ping
-Host: 192.168.178.101
+Host: 192.168.x.x
 ```
 
 ---
@@ -81,6 +81,13 @@ Die ersten Monitore wurden eingerichtet und zeigen den Status der überwachten D
 Damit ist eine einfache Monitoring-Grundlage für das Homelab vorhanden.
 
 ---
+
+## Screenshot
+
+Der folgende Screenshot zeigt das Uptime-Kuma-Dashboard mit den eingerichteten Monitoren für das Homelab.
+
+![Uptime Kuma Monitoring](../screenshots/04-uptime-kuma-dashboard.png)
+
 
 ## Erkenntnisse
 

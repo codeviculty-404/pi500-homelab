@@ -29,7 +29,7 @@ docker run -d \
 Portainer wurde anschließend im Browser über die IP-Adresse des Raspberry Pi geöffnet:
 
 ```text
-https://192.168.178.101:9443
+https://192.168.x.x:9443
 ```
 
 ---
@@ -66,6 +66,13 @@ Zum Zeitpunkt der Einrichtung wurden angezeigt:
 Damit ist die Docker-Verwaltung über eine Weboberfläche möglich.
 
 ---
+
+## Screenshot
+
+Der folgende Screenshot zeigt das Portainer-Dashboard nach erfolgreicher Einrichtung. Die lokale Docker-Umgebung wird als aktiv angezeigt.
+
+![Portainer Dashboard](../screenshots/03-portainer-dashboard.png)
+
 
 ## Erkenntnisse
 
