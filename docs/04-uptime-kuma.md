@@ -89,3 +89,12 @@ Damit ist eine einfache Monitoring-Grundlage für das Homelab vorhanden.
 * Container können über Docker dauerhaft mit Volumes und automatischem Neustart betrieben werden.
 * Selbstsignierte Zertifikate können bei lokalen Diensten zu Warnungen führen.
 * Durch Monitoring wird aus einer reinen Installation eine kleine betreibbare Umgebung.
+
+## Hinweis zu verfügbaren Updates
+
+Nach der Einrichtung zeigte Uptime Kuma an, dass eine Aktualisierung verfügbar ist.
+
+Die Aktualisierung wurde zunächst nicht durchgeführt, da Uptime Kuma aktuell funktioniert und Updates bei Docker-Containern bewusst geplant werden sollten.
+
+Vor einer späteren Aktualisierung sollen zuerst die bestehenden Daten gesichert und anschließend der Container kontrolliert neu erstellt werden.
+
