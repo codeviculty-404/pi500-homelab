@@ -181,7 +181,6 @@ Der erste Commit dokumentiert die abgeschlossene Ersteinrichtung des Raspberry P
 
 ## Nächste Schritte
 
-* GitHub-Repository vorbereiten und Projekt veröffentlichen
 * Kleine eigene Java-Anwendung als separates Projekt vorbereiten
 * Deployment der Java-Anwendung auf dem Pi planen
 * Später: Java-Anwendung mit PostgreSQL verbinden und überwachen
