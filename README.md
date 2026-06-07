@@ -68,6 +68,7 @@ Adminer dient als einfache Weboberfläche, um PostgreSQL im Browser zu prüfen u
 * Uptime Kuma
 * PostgreSQL
 * Adminer
+* KI-gestützte Unterstützung bei Dokumentation und Strukturierung
 
 ---
 
