@@ -37,7 +37,7 @@ Der Raspberry Pi soll im Heimnetz erreichbar sein und später ohne Monitor verwa
 Vom Mac aus wurde versucht, eine SSH-Verbindung herzustellen:
 
 ```bash
-ssh dennis@pi500-homelab.local
+ssh <benutzername>@pi500-homelab.local
 ```
 
 ### Problem
@@ -94,15 +94,14 @@ Nun wurde eine gültige IP-Adresse angezeigt.
 
 Der Raspberry Pi ist im Heimnetz erreichbar und kann per SSH verwaltet werden.
 
----
-
 ## Erkenntnisse
 
 * Raspberry Pi OS Lite eignet sich für den Headless-Betrieb.
 * SSH sollte bereits beim Flashen aktiviert werden.
-* Eine fehlende IP-Adresse weist häufig auf Netzwerkprobleme hin.
 * `hostname -I` eignet sich zur schnellen Kontrolle der Netzwerkverbindung.
 * `ping -c 4` ist hilfreich zur Überprüfung der Internetverbindung.
+
+---
 
 ## Schritt 3: System aktualisieren
 
@@ -142,6 +141,8 @@ Der Raspberry Pi läuft nun mit aktuellen Paketständen und bildet eine saubere 
 * Der Neustart stellt sicher, dass alle Änderungen sauber übernommen werden.
 * Die Administration kann vollständig über SSH erfolgen.
 
+---
+
 ## Schritt 4: Grundwerkzeuge installieren
 
 ### Ziel
@@ -161,7 +162,7 @@ sudo apt install git curl htop ufw -y
 * `git`: Versionsverwaltung und spätere Verbindung zu GitHub
 * `curl`: Abrufen von Dateien und Installationsskripten
 * `htop`: Anzeige der Systemauslastung
-* `ufw`: einfache Firewall-Verwaltung
+* `ufw`: Werkzeug zur späteren Firewall-Konfiguration, wurde installiert aber noch nicht aktiviert
 
 ### Ergebnis
 

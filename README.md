@@ -23,7 +23,6 @@ Aktuell eingerichtet sind:
 * Uptime Kuma als Monitoring-Dienst
 * PostgreSQL als Datenbankdienst
 * Adminer als Weboberfläche zur Datenbankverwaltung
-* Monitoring für Raspberry Pi, Portainer, Adminer und PostgreSQL
 
 Die Dienste sind aktuell nicht über Portfreigaben aus dem Internet erreichbar.
 
@@ -35,15 +34,35 @@ Die Dienste sind aktuell nicht über Portfreigaben aus dem Internet erreichbar.
 * 8 GB RAM
 * 128 GB microSD-Karte
 * Netzwerkverbindung über LAN/WLAN
-* 4K-Monitor für die Ersteinrichtung
+* externer Monitor für die Ersteinrichtung
 
 ---
 
-## Software
+## Technische Entscheidungen
+
+Für das Homelab wurde der Raspberry Pi 500 verwendet, weil er bereits vorhanden ist, wenig Strom verbraucht und für ein kleines lokales Homelab mit Docker, Monitoring und Datenbankdiensten ausreichend Leistung bietet.
+
+Raspberry Pi OS Lite wurde gewählt, weil das System ohne grafische Oberfläche betrieben wird und sich dadurch gut für ein Headless-System eignet. Die Verwaltung erfolgt hauptsächlich per SSH vom Mac aus.
+
+Docker dient als Grundlage, um einzelne Dienste isoliert und nachvollziehbar als Container zu betreiben. Dadurch können Portainer, Uptime Kuma, PostgreSQL und Adminer getrennt voneinander gestartet, gestoppt und dokumentiert werden.
+
+Ein weiterer Vorteil ist, dass neue Dienste vergleichsweise einfach ergänzt oder bestehende Dienste wieder entfernt werden können, ohne das Grundsystem direkt zu verändern. Die einzelnen Container bleiben dadurch weitgehend unabhängig voneinander verwaltbar.
+
+Portainer wurde eingerichtet, um Docker-Container zusätzlich über eine Weboberfläche verwalten zu können. Das erleichtert die Übersicht über laufende Container, Images, Volumes und Netzwerke.
+
+Uptime Kuma wurde gewählt, um die Erreichbarkeit der Homelab-Dienste zu überwachen. Dadurch wird sichtbar, ob Raspberry Pi, Portainer, Adminer und PostgreSQL erreichbar sind.
+
+PostgreSQL wurde als Datenbankdienst eingerichtet, weil spätere Java-Anwendungen nicht nur lokal mit SQLite, sondern auch mit einem externen Datenbankdienst betrieben werden können. 
+
+Adminer dient als einfache Weboberfläche, um PostgreSQL im Browser zu prüfen und zu verwalten.
+
+---
+
+## Software & Werkzeuge
 
 * Raspberry Pi OS Lite 64-bit
-* SSH
-* Git
+* SSH für den Fernzugriff
+* Git für die Versionsverwaltung
 * Docker
 * Portainer
 * Uptime Kuma
@@ -54,12 +73,21 @@ Die Dienste sind aktuell nicht über Portfreigaben aus dem Internet erreichbar.
 
 ## Dienste und lokale Adressen
 
-| Dienst      | Zweck                                 | Adresse / Zugriff                                    |
-| ----------- | ------------------------------------- | ---------------------------------------------------- |
-| Portainer   | Docker-Verwaltung per Weboberfläche   | `https://192.168.178.101:9443`                       |
-| Uptime Kuma | Monitoring der Homelab-Dienste        | `http://192.168.178.101:3001`                        |
-| Adminer     | Weboberfläche zur Datenbankverwaltung | `http://192.168.178.101:8080`                        |
-| PostgreSQL  | Datenbankdienst                       | intern im Docker-Netzwerk `homelab-net`, Port `5432` |
+* **Portainer**  
+  Docker-Verwaltung per Weboberfläche  
+  Zugriff: `https://192.168.x.x:9443`
+
+* **Uptime Kuma**  
+  Monitoring der Homelab-Dienste  
+  Zugriff: `http://192.168.x.x:3001`
+
+* **Adminer**  
+  Weboberfläche zur Datenbankverwaltung  
+  Zugriff: `http://192.168.x.x:8080`
+
+* **PostgreSQL**  
+  Datenbankdienst  
+  Zugriff: intern im Docker-Netzwerk `homelab-net`, Port `5432`
 
 PostgreSQL wurde nicht per Host-Port ins Heimnetz veröffentlicht. Der Zugriff erfolgt intern über das Docker-Netzwerk oder über Adminer.
 
@@ -85,7 +113,6 @@ PostgreSQL wurde nicht per Host-Port ins Heimnetz veröffentlicht. Der Zugriff e
 * [x] Uptime Kuma einrichten
 * [x] Portainer-Monitor einrichten
 * [x] Raspberry-Pi-Ping-Monitor einrichten
-* [x] Update-Hinweis in Uptime Kuma dokumentiert
 
 ### Phase 3: Datenbank-Grundlage
 
@@ -97,7 +124,6 @@ PostgreSQL wurde nicht per Host-Port ins Heimnetz veröffentlicht. Der Zugriff e
 * [x] Testdaten eingefügt und erfolgreich abgefragt
 * [x] Adminer in Uptime Kuma überwacht
 * [x] PostgreSQL intern per TCP-Port-Monitor in Uptime Kuma überwacht
-* [x] Keine Portfreigaben in der FRITZ!Box für den Raspberry Pi festgestellt
 
 ---
 
@@ -148,36 +174,12 @@ Zusätzlich gilt:
 
 ## Versionsverwaltung
 
-Das Projekt wird lokal mit Git versioniert.
+Das Projekt wird lokal mit Git versioniert. Änderungen werden in einzelnen Commits festgehalten, damit der Projektfortschritt nachvollziehbar bleibt.
 
-Der erste Commit dokumentiert die abgeschlossene Ersteinrichtung des Raspberry Pi 500 Homelabs inklusive Raspberry Pi OS Lite, SSH, Headless-Betrieb, Docker, erstem Testcontainer und Portainer.
-
-Commit-Nachricht:
-
-```text
-Dokumentiere Ersteinrichtung des Pi500 Homelabs mit Docker und Portainer
-```
-
-Weitere Projektstände werden als separate Commits dokumentiert.
-
-Vor jedem Commit wird geprüft, ob die README zum aktuellen Projektstand passt.
-
-Prüfpunkte vor einem Commit:
-
-* Softwareliste aktuell?
-* Projektfortschritt aktuell?
-* Dokumentationsliste aktuell?
-* Verzeichnisstruktur aktuell?
-* Nächste Schritte realistisch?
-* Keine Passwörter oder privaten Daten enthalten?
-
----
+Der erste Commit dokumentiert die abgeschlossene Ersteinrichtung des Raspberry Pi 500 Homelabs mit Raspberry Pi OS Lite, SSH, Docker, erstem Testcontainer und Portainer.
 
 ## Nächste Schritte
 
-## Nächste Schritte
-
-* Aktuellen Projektstand lokal mit Git committen
 * GitHub-Repository vorbereiten und Projekt veröffentlichen
 * Kleine eigene Java-Anwendung als separates Projekt vorbereiten
 * Deployment der Java-Anwendung auf dem Pi planen

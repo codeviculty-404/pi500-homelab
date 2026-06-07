@@ -34,6 +34,14 @@ Das Installationsskript wurde mit Administratorrechten ausgeführt:
 sudo sh get-docker.sh
 ```
 
+### Bedeutung des Befehls
+
+* `usermod`: ändert Benutzer-Einstellungen
+* `-aG docker`: fügt den Benutzer zusätzlich zur Gruppe `docker` hinzu
+* `$USER`: steht für den aktuell angemeldeten Benutzer
+
+---
+
 ### Ergebnis
 
 Docker wurde auf dem Raspberry Pi installiert.
@@ -101,12 +109,20 @@ Dort wurde der Raspberry Pi gesucht und die aktuelle IP-Adresse verwendet.
 Anschließend wurde die SSH-Verbindung erneut hergestellt:
 
 ```bash
-ssh dennis@IP-ADRESSE
+ssh <benutzername>@192.168.x.x
 ```
+
+### Feste IP-Zuweisung über die FRITZ!Box
+
+Damit die Dienste des Homelabs dauerhaft unter der gleichen lokalen Adresse erreichbar bleiben, wurde in der FRITZ!Box eine feste IPv4-Zuweisung für den Raspberry Pi eingerichtet.
+
+Die IP-Adresse wird weiterhin per DHCP von der FRITZ!Box vergeben, bleibt durch die Reservierung im Router aber dauerhaft diesem Gerät zugeordnet.
+
+Dadurch bleiben lokale Dienste wie Portainer, Uptime Kuma und Adminer zuverlässig über dieselbe Adresse erreichbar.
 
 ### Ergebnis
 
-Die SSH-Verbindung funktioniert wieder.
+Die SSH-Verbindung funktioniert wieder. Durch die feste IPv4-Zuweisung in der FRITZ!Box bleibt der Raspberry Pi künftig unter derselben lokalen Adresse erreichbar.
 
 ---
 
@@ -140,6 +156,11 @@ Zum Funktionstest wurde der Docker-Testcontainer gestartet:
 docker run hello-world
 ```
 
+### Bedeutung des Befehls
+
+* `docker run`: startet einen Container aus einem Image
+* `hello-world`: offizielles Test-Image zur Prüfung der Docker-Installation
+
 ### Erwartetes Ergebnis
 
 Wenn Docker korrekt funktioniert, erscheint eine Ausgabe mit:
@@ -159,13 +180,10 @@ This message shows that your installation appears to be working correctly.
 
 Damit ist bestätigt, dass Docker auf dem Raspberry Pi 500 funktioniert und Container erfolgreich gestartet werden können.
 
-
 ---
 
 ## Erkenntnisse
 
 * Docker ermöglicht das Ausführen isolierter Anwendungen in Containern.
-* Nach Änderungen an Benutzergruppen ist ein neuer Login oder Neustart notwendig.
-* Nach einem Neustart kann sich die IP-Adresse ändern.
 * Die FRITZ!Box kann genutzt werden, um die aktuelle IP-Adresse des Raspberry Pi zu finden.
 * Ein erfolgreicher `hello-world`-Container bestätigt, dass Docker grundsätzlich funktioniert.

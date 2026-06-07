@@ -2,7 +2,7 @@
 
 ## Ziel
 
-Portainer soll als Weboberfläche für Docker eingerichtet werden, damit Container, Images, Volumes und Netzwerke komfortabel über den Browser verwaltet werden können.
+Portainer soll als Weboberfläche für Docker eingerichtet werden, damit Container, Images, Volumes und Netzwerke übersichtlich über den Browser angezeigt und verwaltet werden können.
 
 ---
 
@@ -25,6 +25,16 @@ docker run -d \
   -v portainer_data:/data \
   portainer/portainer-ce:lts
 ```
+
+### Bedeutung der Parameter
+
+* `-d`: startet den Container im Hintergrund
+* `-p 9443:9443`: macht die Portainer-Weboberfläche im Heimnetz über Port `9443` erreichbar
+* `--name portainer`: vergibt den Containernamen `portainer`
+* `--restart=always`: startet Portainer nach einem Neustart automatisch wieder
+* `-v /var/run/docker.sock:/var/run/docker.sock`: erlaubt Portainer den Zugriff auf die lokale Docker-Umgebung
+* `-v portainer_data:/data`: speichert Portainer-Daten dauerhaft im Docker-Volume `portainer_data`
+* `portainer/portainer-ce:lts`: verwendet die Community Edition von Portainer in der LTS-Version
 
 Portainer wurde anschließend im Browser über die IP-Adresse des Raspberry Pi geöffnet:
 
@@ -61,7 +71,7 @@ Zum Zeitpunkt der Einrichtung wurden angezeigt:
 * 2 Images
 * 1 Volume
 * 4 CPU
-* ca. 8,5 GB RAM
+* ca. 8 GB RAM
 
 Damit ist die Docker-Verwaltung über eine Weboberfläche möglich.
 
@@ -73,6 +83,9 @@ Der folgende Screenshot zeigt das Portainer-Dashboard nach erfolgreicher Einrich
 
 ![Portainer Dashboard](../screenshots/03-portainer-dashboard.png)
 
+Hinweis: Die im Portainer-Dashboard angezeigte RAM-Größe kann leicht von der offiziellen Hardwareangabe abweichen. Ursache können Rundung, Umrechnung oder die Art der Systemanzeige sein. Der Raspberry Pi 500 wird in diesem Projekt als 8-GB-Modell dokumentiert.
+
+---
 
 ## Erkenntnisse
 

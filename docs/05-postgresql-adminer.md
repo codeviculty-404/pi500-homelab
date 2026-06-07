@@ -4,7 +4,7 @@
 
 PostgreSQL soll als Datenbankdienst im Homelab eingerichtet werden. Adminer dient als einfache Weboberfläche, um die Datenbank im Browser zu verwalten und die Verbindung zu testen.
 
-Dieser Schritt bildet die Grundlage, um später eigene Anwendungen mit einer externen Datenbank verbinden zu können.
+Dieser Schritt bildet die Grundlage, um später eigene Anwendungen mit einem externen Datenbankdienst verbinden zu können.
 
 ---
 
@@ -15,6 +15,11 @@ Damit PostgreSQL, Adminer und später weitere Dienste intern miteinander kommuni
 ```bash
 docker network create homelab-net
 ```
+
+### Bedeutung des Befehls
+
+* `docker network create`: erstellt ein neues Docker-Netzwerk
+* `homelab-net`: Name des Netzwerks für interne Homelab-Dienste
 
 ### Ergebnis
 
@@ -42,6 +47,7 @@ docker run -d \
 
 ### Bedeutung der Parameter
 
+* `-d`: startet den Container im Hintergrund
 * `--name postgres`: vergibt den Containernamen `postgres`
 * `--restart=always`: startet den Container nach einem Neustart automatisch
 * `--network homelab-net`: verbindet PostgreSQL mit dem internen Docker-Netzwerk
@@ -70,10 +76,12 @@ docker run -d \
 
 ### Bedeutung der Parameter
 
+* `-d`: startet den Container im Hintergrund
 * `--name adminer`: vergibt den Containernamen `adminer`
 * `--restart=always`: startet Adminer nach einem Neustart automatisch
 * `--network homelab-net`: verbindet Adminer mit dem gleichen internen Netzwerk wie PostgreSQL
-* `-p 8080:8080`: macht Adminer im Heimnetz über Port 8080 erreichbar
+* `-p 8080:8080`: macht Adminer im Heimnetz über Port `8080` erreichbar
+* `adminer`: verwendet das Adminer-Image
 
 ---
 
@@ -118,6 +126,8 @@ VALUES
 SELECT * FROM homelab_check;
 ```
 
+Der SQL-Test erstellt eine einfache Prüftabelle, fügt zwei Testdatensätze ein und liest diese anschließend wieder aus. Damit wird geprüft, ob PostgreSQL Daten speichern und über Adminer anzeigen kann.
+
 ### Ergebnis
 
 Die Tabelle `homelab_check` wurde erfolgreich erstellt.
@@ -138,6 +148,8 @@ Damit wurde bestätigt:
 Der folgende Screenshot zeigt den erfolgreichen Zugriff auf PostgreSQL über Adminer sowie die ausgeführte Testabfrage.
 
 ![PostgreSQL und Adminer Funktionstest](../screenshots/05-postgresql-adminer.png)
+
+---
 
 ## Monitoring mit Uptime Kuma
 
@@ -164,13 +176,43 @@ Hostname: postgres
 Port: 5432
 ```
 
-Damit Uptime Kuma den PostgreSQL-Container intern erreichen kann, wurde Uptime Kuma mit dem Netzwerk `homelab-net` verbunden.
+PostgreSQL wurde nicht über einen Host-Port veröffentlicht, sondern läuft intern im Docker-Netzwerk `homelab-net`.
+
+Damit Uptime Kuma PostgreSQL intern überwachen konnte, musste der bereits vorhandene Uptime-Kuma-Container zusätzlich mit dem Docker-Netzwerk `homelab-net` verbunden werden.
+
+---
+
+## Probleme und Lösungen
+
+### Problem: PostgreSQL war für Uptime Kuma zunächst nicht intern erreichbar
+
+Der bereits eingerichtete Uptime-Kuma-Container konnte PostgreSQL zunächst nicht über den Containernamen `postgres` erreichen.
+
+### Ursache
+
+Uptime Kuma befand sich zu diesem Zeitpunkt noch nicht im gleichen Docker-Netzwerk wie PostgreSQL.
+
+Container können sich über ihre Containernamen nur dann zuverlässig erreichen, wenn sie sich im gleichen Docker-Netzwerk befinden.
+
+### Lösung
+
+Der bereits vorhandene Uptime-Kuma-Container wurde nachträglich mit dem Docker-Netzwerk `homelab-net` verbunden:
 
 ```bash
 docker network connect homelab-net uptime-kuma
 ```
 
-### Ergebnis
+### Bedeutung des Befehls
+
+* `docker network connect`: verbindet einen bestehenden Container mit einem Docker-Netzwerk
+* `homelab-net`: Docker-Netzwerk, in dem PostgreSQL läuft
+* `uptime-kuma`: bereits laufender Uptime-Kuma-Container
+
+Danach konnte Uptime Kuma PostgreSQL intern über den Containernamen `postgres` und Port `5432` überwachen.
+
+---
+
+## Ergebnis
 
 Adminer und PostgreSQL werden in Uptime Kuma als erreichbar angezeigt.
 
@@ -183,59 +225,6 @@ Damit werden neben dem Raspberry Pi 500 und Portainer nun auch die Datenbankverw
 Der folgende Screenshot zeigt die erfolgreiche Einbindung von PostgreSQL und Adminer in Uptime Kuma.
 
 ![Monitoring von PostgreSQL und Adminer in Uptime Kuma](../screenshots/05-uptime-kuma-dashboard-postgresql-adminer.png)
-
-## Probleme und Lösungen
-
-### Problem: PostgreSQL war für Uptime Kuma zunächst nicht intern erreichbar
-
-PostgreSQL läuft nicht über eine öffentliche Host-Port-Freigabe, sondern intern im Docker-Netzwerk `homelab-net`.
-
-### Ursache
-
-Uptime Kuma befand sich zunächst nicht im gleichen Docker-Netzwerk wie PostgreSQL. Dadurch konnte Uptime Kuma den Container `postgres` intern nicht über den Namen `postgres` erreichen.
-
-### Lösung
-
-Der laufende Uptime-Kuma-Container wurde nachträglich mit dem Docker-Netzwerk `homelab-net` verbunden.
-
-```bash
-docker network connect homelab-net uptime-kuma
-```
-
-Danach konnte Uptime Kuma PostgreSQL intern überwachen.
-
-Der Monitor wurde in Uptime Kuma als TCP-Port-Monitor eingerichtet.
-
-```text
-Hostname: postgres
-Port: 5432
-```
-
----
-
-### Problem: Unsicherheit bezüglich öffentlicher Erreichbarkeit
-
-Beim Einrichten mehrerer Dienste stellte sich die Frage, ob Portainer, Uptime Kuma, Adminer oder PostgreSQL aus dem Internet erreichbar sind.
-
-### Analyse
-
-Die Dienste laufen lokal im Heimnetz über private IP-Adressen wie:
-
-```text
-192.168.x.x
-```
-
-Zusätzlich wurde in der FRITZ!Box geprüft, ob Portfreigaben eingerichtet sind.
-
-### Ergebnis
-
-In der FRITZ!Box waren keine Portfreigaben für den Raspberry Pi 500 vorhanden.
-
-Damit sind die Dienste aktuell nicht direkt aus dem Internet erreichbar.
-
-### Hinweis
-
-Die Dienste sind dennoch im Heimnetz erreichbar. Deshalb werden starke Passwörter verwendet und in der Testdatenbank keine echten privaten Daten gespeichert.
 
 ---
 
