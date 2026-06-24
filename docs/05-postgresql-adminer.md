@@ -147,7 +147,7 @@ Damit wurde bestätigt:
 
 Der folgende Screenshot zeigt den erfolgreichen Zugriff auf PostgreSQL über Adminer sowie die ausgeführte Testabfrage.
 
-![PostgreSQL und Adminer Funktionstest](../screenshots/05-postgresql-adminer.png)
+![PostgreSQL und Adminer Funktionstest](../images/05-postgresql-adminer.png)
 
 ---
 
@@ -224,7 +224,7 @@ Damit werden neben dem Raspberry Pi 500 und Portainer nun auch die Datenbankverw
 
 Der folgende Screenshot zeigt die erfolgreiche Einbindung von PostgreSQL und Adminer in Uptime Kuma.
 
-![Monitoring von PostgreSQL und Adminer in Uptime Kuma](../screenshots/05-uptime-kuma-dashboard-postgresql-adminer.png)
+![Monitoring von PostgreSQL und Adminer in Uptime Kuma](../images/05-uptime-kuma-dashboard-postgresql-adminer.png)
 
 ---
 

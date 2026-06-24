@@ -81,7 +81,7 @@ Damit ist die Docker-Verwaltung über eine Weboberfläche möglich.
 
 Der folgende Screenshot zeigt das Portainer-Dashboard nach erfolgreicher Einrichtung. Die lokale Docker-Umgebung wird als aktiv angezeigt.
 
-![Portainer Dashboard](../screenshots/03-portainer-dashboard.png)
+![Portainer Dashboard](../images/03-portainer-dashboard.png)
 
 Hinweis: Die im Portainer-Dashboard angezeigte RAM-Größe kann leicht von der offiziellen Hardwareangabe abweichen. Ursache können Rundung, Umrechnung oder die Art der Systemanzeige sein. Der Raspberry Pi 500 wird in diesem Projekt als 8-GB-Modell dokumentiert.
 
