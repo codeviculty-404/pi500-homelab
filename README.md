@@ -12,7 +12,7 @@ Das Homelab dient als praktische Plattform, um Anwendungen aus der Umschulung zu
 
 ## Entwicklung des Projekts
 
-- Phase 1: Raspberry PI 500
+- Phase 1: Raspberry Pi 500
 - Phase 2: Migration auf HP ProDesk 800 G5
 
 ## Aktueller Stand
@@ -79,6 +79,7 @@ Adminer dient als einfache Weboberfläche, um PostgreSQL im Browser zu prüfen u
 ## Software & Werkzeuge
 
 * Raspberry Pi OS Lite 64-bit
+* Debian Server minimal
 * SSH für den Fernzugriff
 * Git für die Versionsverwaltung
 * Docker
@@ -86,6 +87,7 @@ Adminer dient als einfache Weboberfläche, um PostgreSQL im Browser zu prüfen u
 * Uptime Kuma
 * PostgreSQL
 * Adminer
+* Cockpit
 * KI-gestützte Unterstützung bei Dokumentation und Strukturierung
 
 ---
@@ -106,9 +108,9 @@ Adminer dient als einfache Weboberfläche, um PostgreSQL im Browser zu prüfen u
 
 * **PostgreSQL**  
   Datenbankdienst  
-  Zugriff: intern im Docker-Netzwerk `homelab-net`, Port `5432`
+  Zugriff: je nach Projektphase intern im Docker-Netzwerk oder lokal im Heimnetz über Port `5432`
 
-PostgreSQL wurde nicht per Host-Port ins Heimnetz veröffentlicht. Der Zugriff erfolgt intern über das Docker-Netzwerk oder über Adminer.
+Die Dienste laufen im lokalen Heimnetz und sind nicht über Portfreigaben aus dem Internet erreichbar.
 
 ---
 
