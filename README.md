@@ -149,15 +149,23 @@ PostgreSQL wurde nicht per Host-Port ins Heimnetz veröffentlicht. Der Zugriff e
 ## Verzeichnisstruktur
 
 ```text
-pi500-homelab/
+homeserver-homelab/
 ├── README.md
+├── .gitignore
 ├── docs/
 │   ├── 01-installation.md
 │   ├── 02-docker.md
 │   ├── 03-portainer.md
 │   ├── 04-uptime-kuma.md
-│   └── 05-postgresql-adminer.md
+│   ├── 05-postgresql-adminer.md
+│   └── 06-hardware-homeserver.md
 └── images/
+    ├── 03-portainer-dashboard.png
+    ├── 04-uptime-kuma-dashboard.png
+    ├── 05-postgresql-adminer.png
+    ├── 05-uptime-kuma-dashboard-postgresql-adminer.png
+    ├── 06-hardware-homeserver.png
+    └── 06-hardware-homeserver-NVMe.png
 ```
 
 ---
@@ -170,9 +178,6 @@ pi500-homelab/
 * Monitoring mit Uptime Kuma: `docs/04-uptime-kuma.md`
 * PostgreSQL und Adminer: `docs/05-postgresql-adminer.md`
 * Hardware des neuen Homeservers: `docs/06-hardware-homeserver.md`
-* Debian-Installation mit RAID 1: `docs/07-debian-raid1-installation.md`
-* Migration vom Raspberry Pi 500 auf den Homeserver: `docs/08-migration-pi500-to-homeserver.md`
-* Monitoring und Betrieb des Homeservers: `docs/09-monitoring-and-operations.md`
 
 Die Detaildokumentation enthält die jeweiligen Schritte, Befehle, Probleme, Ursachen und Lösungen. Die README dient bewusst nur als Projektübersicht.
 
@@ -182,16 +187,16 @@ Die Detaildokumentation enthält die jeweiligen Schritte, Befehle, Probleme, Urs
 
 Die eingerichteten Dienste laufen aktuell nur im lokalen Heimnetz.
 
-In der FRITZ!Box wurden keine Portfreigaben für den Raspberry Pi 500 festgestellt. Damit sind Portainer, Uptime Kuma, Adminer und PostgreSQL nicht direkt aus dem Internet erreichbar.
+In der FRITZ!Box sind keine Portfreigaben für den Homeserver eingerichtet. Damit sind Portainer, Uptime Kuma, Adminer und PostgreSQL nicht direkt aus dem Internet erreichbar.
 
 Zusätzlich gilt:
 
-* PostgreSQL wurde nicht über einen Host-Port veröffentlicht.
-* PostgreSQL läuft intern im Docker-Netzwerk `homelab-net`.
 * Für Portainer, Uptime Kuma, Adminer und PostgreSQL werden eigene Passwörter verwendet.
 * Das echte PostgreSQL-Passwort wird nicht in der Dokumentation gespeichert.
 * In der Testdatenbank werden keine echten privaten Daten gespeichert.
-* Externe Zugänge wie Pi Connect, Tailscale, Cloudflare Tunnel oder VPN werden aktuell nicht genutzt.
+* Externe Zugänge wie Tailscale, Cloudflare Tunnel, VPN oder Portfreigaben werden aktuell nicht genutzt.
+
+PostgreSQL kann im Heimnetz für lokale Entwicklungs- und Administrationszwecke erreichbar gemacht werden. Der Dienst ist jedoch nicht über das Internet veröffentlicht.
 
 ---
 
