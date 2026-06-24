@@ -1,28 +1,36 @@
-# Pi500 Homelab
+# Homeserver Homelab
 
 ## Projektziel
 
-Aufbau eines Raspberry Pi 500 Homelabs als lokale Lern- und Entwicklungsumgebung für Linux, Docker, Netzwerke, Monitoring, Datenbanken und das spätere Deployment eigener Softwareprojekte.
+Aufbau eines lokalen Homeserver-Homelabs als Lern- und Entwicklungsumgebung für Linux, Docker, Netzwerke, Monitoring, Datenbanken und spätere eigene Softwareprojekte.
 
-Das Homelab dient als praktische Plattform, um Anwendungen aus der Umschulung zum Fachinformatiker für Anwendungsentwicklung bereitzustellen, zu testen, zu überwachen und nachvollziehbar zu dokumentieren.
+Das Projekt begann auf einem Raspberry Pi 500 und wurde später auf einen HP ProDesk 800 G5 Mini als x86-Homeserver migriert. Dadurch bleibt der ursprüngliche Lern- und Projektverlauf nachvollziehbar, während die aktuelle Plattform mehr Flexibilität für den weiteren Ausbau bietet.
 
-Langfristig soll das Homelab genutzt werden, um eigene Java-Anwendungen mit Datenbankanbindung in einer realistischeren Umgebung zu betreiben.
+Das Homelab dient als praktische Plattform, um Anwendungen aus der Umschulung zum Fachinformatiker für Anwendungsentwicklung bereitzustellen, zu testen und nachvollziehbar zu dokumentieren.
 
 ---
 
+## Entwicklung des Projekts
+
+- Phase 1: Raspberry PI 500
+- Phase 2: Migration auf HP ProDesk 800 G5
+
 ## Aktueller Stand
 
-Das Homelab läuft lokal im Heimnetz auf einem Raspberry Pi 500.
+Das Homelab läuft lokal im Heimnetz auf einem HP ProDesk 800 G5 Mini mit Debian Server minimal.
+
+Die ursprüngliche Raspberry-Pi-500-Installation wurde als erste Projektphase dokumentiert und anschließend auf den neuen Homeserver migriert.
 
 Aktuell eingerichtet sind:
 
-* Raspberry Pi OS Lite im Headless-Betrieb
-* SSH-Zugriff vom Mac
+* Debian Server minimal im Headless-Betrieb
+* SSH-Zugriff im Terminal
 * Docker als Container-Plattform
 * Portainer als Weboberfläche zur Docker-Verwaltung
 * Uptime Kuma als Monitoring-Dienst
 * PostgreSQL als Datenbankdienst
 * Adminer als Weboberfläche zur Datenbankverwaltung
+* Cockpit zur System- und Hardwareüberwachung
 
 Die Dienste sind aktuell nicht über Portfreigaben aus dem Internet erreichbar.
 
@@ -30,11 +38,21 @@ Die Dienste sind aktuell nicht über Portfreigaben aus dem Internet erreichbar.
 
 ## Hardware
 
+### Aktuelle Plattform
+
+* HP ProDesk 800 G5 Mini
+* Intel Core i5, 9. Generation
+* 32 GB RAM
+* 2× 2 TB Lexar NM790 NVMe-SSDs
+* RAID 1
+* Debian Server minimal
+
+### Ursprüngliche Plattform
+
 * Raspberry Pi 500
 * 8 GB RAM
 * 128 GB microSD-Karte
-* Netzwerkverbindung über LAN/WLAN
-* externer Monitor für die Ersteinrichtung
+* Raspberry Pi OS Lite
 
 ---
 
@@ -139,18 +157,22 @@ pi500-homelab/
 │   ├── 03-portainer.md
 │   ├── 04-uptime-kuma.md
 │   └── 05-postgresql-adminer.md
-└── screenshots/
+└── images/
 ```
 
 ---
 
 ## Dokumentation
 
-* Installation und Ersteinrichtung: `docs/01-installation.md`
-* Docker-Einrichtung: `docs/02-docker.md`
+* Installation und Ersteinrichtung auf dem Raspberry Pi 500: `docs/01-installation.md`
+* Docker-Einrichtung auf dem Raspberry Pi 500: `docs/02-docker.md`
 * Portainer-Einrichtung: `docs/03-portainer.md`
 * Monitoring mit Uptime Kuma: `docs/04-uptime-kuma.md`
 * PostgreSQL und Adminer: `docs/05-postgresql-adminer.md`
+* Hardware des neuen Homeservers: `docs/06-hardware-homeserver.md`
+* Debian-Installation mit RAID 1: `docs/07-debian-raid1-installation.md`
+* Migration vom Raspberry Pi 500 auf den Homeserver: `docs/08-migration-pi500-to-homeserver.md`
+* Monitoring und Betrieb des Homeservers: `docs/09-monitoring-and-operations.md`
 
 Die Detaildokumentation enthält die jeweiligen Schritte, Befehle, Probleme, Ursachen und Lösungen. Die README dient bewusst nur als Projektübersicht.
 
@@ -181,6 +203,8 @@ Der erste Commit dokumentiert die abgeschlossene Ersteinrichtung des Raspberry P
 
 ## Nächste Schritte
 
-* Kleine eigene Java-Anwendung als separates Projekt vorbereiten
-* Deployment der Java-Anwendung auf dem Pi planen
-* Später: Java-Anwendung mit PostgreSQL verbinden und überwachen
+* BIOS-Update zur möglichen Optimierung der Lüftersteuerung prüfen
+* eigene Java-Anwendung als separates Projekt vorbereiten
+* Deployment der Java-Anwendung auf dem Homeserver planen
+* PostgreSQL-Anbindung der Java-Anwendung umsetzen
+* Später: lokale Cloud-/Dateiserver-Funktion im Heimnetz evaluieren

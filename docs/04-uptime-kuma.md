@@ -86,7 +86,7 @@ Damit ist eine einfache Monitoring-Grundlage für das Homelab vorhanden.
 
 Der folgende Screenshot zeigt das Uptime-Kuma-Dashboard mit den eingerichteten Monitoren für das Homelab.
 
-![Uptime Kuma Monitoring](../screenshots/04-uptime-kuma-dashboard.png)
+![Uptime Kuma Monitoring](../images/04-uptime-kuma-dashboard.png)
 
 ---
 
